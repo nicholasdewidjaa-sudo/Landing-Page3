@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMK Sultan Iskandar Muda – Bersatu dalam Keberagaman</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --ink:    #0a0a14;
+  --ink2:   #12122a;
+  --ink3:   #0e0e1e;
+  --gold:   #e8a020;
+  --gold2:  #ffc84a;
+  --red:    #d63447;
+  --green:  #16a34a;
+  --blue:   #1d4ed8;
+  --teal:   #0891b2;
+  --purple: #7c3aed;
+  --white:  #fafafa;
+  --glass:  rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.1);
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--ink); color: var(--white); overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+.batik-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--gold) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, var(--gold) 2px, transparent 2px),
+    radial-gradient(circle at 75% 25%, var(--red)  1.5px, transparent 1.5px),
+    radial-gradient(circle at 25% 75%, var(--teal) 1.5px, transparent 1.5px);
+  background-size: 60px 60px;
+}
+
+/* LOADER */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--ink2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: loaderOut 0.7s var(--ease-smooth) 3.4s forwards;
+}
+@keyframes loaderOut { to { opacity:0; visibility:hidden; pointer-events:none; } }
+.loader-logo { font-family: var(--font-display); font-size: 1rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; opacity: 0; margin-bottom: 2rem; animation: loaderFadeIn 0.6s ease 0.4s forwards; }
+@keyframes loaderFadeIn { to { opacity: 0.7; } }
+.loader-ring-wrap { position: relative; width: 80px; height: 80px; }
+.loader-ring { width: 80px; height: 80px; border-radius: 50%; border: 2px solid rgba(232,160,32,0.12); border-top-color: var(--gold); animation: spin 0.9s linear infinite; position: absolute; inset: 0; }
+.loader-ring-2 { width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgba(214,52,71,0.12); border-bottom-color: var(--red); animation: spin 1.3s linear infinite reverse; position: absolute; top: 10px; left: 10px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-icons { display: flex; gap: 1rem; margin-top: 2.5rem; align-items: center; }
+.loader-icons .li-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); opacity: 0; animation: iconAppear 0.4s ease forwards; }
+.loader-icons .li-dot:nth-child(1) { animation-delay: 0.6s; background: var(--red); }
+.loader-icons .li-dot:nth-child(2) { animation-delay: 0.8s; background: var(--gold); }
+.loader-icons .li-dot:nth-child(3) { animation-delay: 1.0s; background: var(--purple); }
+.loader-icons .li-dot:nth-child(4) { animation-delay: 1.2s; background: var(--teal); }
+.loader-icons .li-dot:nth-child(5) { animation-delay: 1.4s; background: var(--green); }
+@keyframes iconAppear { from { opacity:0; transform:scale(0.5) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+.loader-progress { width: 200px; height: 2px; background: rgba(255,255,255,0.06); border-radius: 1px; margin-top: 2.5rem; overflow: hidden; }
+.loader-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 1px; animation: progressFill 2.8s var(--ease-smooth) 0.4s forwards; }
+@keyframes progressFill { to { width: 100%; } }
+
+/* STRIP */
+.strip { height: 3px; position: relative; z-index: 10; background: linear-gradient(90deg, var(--red) 0%, var(--red) 20%, var(--gold) 20%, var(--gold) 40%, var(--green) 40%, var(--green) 60%, var(--teal) 60%, var(--teal) 80%, var(--purple) 80%, var(--purple) 100%); }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 0.9rem 0; background: rgba(10,10,20,0.8); backdrop-filter: blur(24px) saturate(1.8); border-bottom: 1px solid rgba(255,255,255,0.07); transition: padding 0.3s, background 0.3s; }
+nav.scrolled { padding: 0.6rem 0; background: rgba(10,10,20,0.96); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.nav-logo-circle { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--red)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; overflow: hidden; box-shadow: 0 0 0 2px rgba(232,160,32,0.2); }
+.nav-logo-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.nav-logo-text { font-weight: 700; font-size: 0.88rem; color: var(--white); line-height: 1.2; }
+.nav-logo-sub  { font-size: 0.62rem; color: var(--gold); letter-spacing: 1px; }
+.nav-links { display: flex; gap: 0.2rem; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.9rem; border-radius: 20px; transition: color 0.2s, background 0.2s; }
+.nav-links a:hover { color: var(--white); background: var(--glass); }
+.nav-cta { background: linear-gradient(135deg, var(--gold), #f97316) !important; color: var(--ink) !important; font-weight: 700 !important; padding: 0.45rem 1.2rem !important; transition: transform 0.2s, box-shadow 0.2s !important; }
+.nav-cta:hover { transform: scale(1.05) !important; box-shadow: 0 0 20px rgba(232,160,32,0.45) !important; }
+@media(max-width:768px) { .nav-links { display:none; } }
+
+/* UTILITIES */
+section { padding: 6rem 0; position: relative; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-tag { display: inline-block; background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.25); color: var(--gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 0.28rem 0.9rem; border-radius: 30px; margin-bottom: 1rem; }
+.section-heading { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { color: rgba(255,255,255,0.5); font-size: 0.97rem; line-height: 1.75; max-width: 560px; }
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+.divider-line { width: 52px; height: 3px; border-radius: 2px; margin-bottom: 2rem; background: linear-gradient(90deg, var(--gold), var(--red)); }
+.divider-line.center { margin-left: auto; margin-right: auto; }
+
+.reveal       { opacity:0; transform:translateY(28px);  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+.reveal-left  { opacity:0; transform:translateX(-30px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+.reveal-right { opacity:0; transform:translateX(30px);  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+.reveal-scale { opacity:0; transform:scale(0.93);       transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-spring); }
+.reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible { opacity:1; transform:none; }
+
+.btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--gold), #f97316); color: var(--ink); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: transform 0.3s var(--ease-spring), box-shadow 0.3s; box-shadow: 0 4px 20px rgba(232,160,32,0.3); }
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(232,160,32,0.5); }
+.btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: 1.5px solid rgba(255,255,255,0.2); color: var(--white); padding: 0.85rem 2rem; border-radius: 50px; font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: border-color 0.3s, color 0.3s, transform 0.3s var(--ease-spring); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+/* HERO */
+#hero { min-height: 100vh; display: grid; place-items: center; position: relative; padding-top: 80px; overflow: hidden; }
+.hero-bg-glow { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(28,78,200,0.18) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 20% 60%, rgba(124,58,237,0.12) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 50% 100%, rgba(232,160,32,0.07) 0%, transparent 60%); }
+.hero-grid-lines { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 50px 50px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%); }
+.hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+@media(max-width:900px) { .hero-inner { grid-template-columns:1fr; text-align:center; } }
+.hero-label { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.3); color: var(--gold2); padding: 0.28rem 1rem; border-radius: 30px; font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 1.5rem; animation: heroFadeDown 0.9s var(--ease-smooth) 3.8s both; }
+.hero-title { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.15; margin-bottom: 1.5rem; animation: heroFadeDown 0.9s var(--ease-smooth) 4s both; }
+.hero-title .accent { color: var(--gold); position: relative; }
+.hero-title .accent::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), transparent); border-radius:2px; }
+.hero-subtitle { font-size: 0.97rem; line-height: 1.8; color: rgba(255,255,255,0.62); margin-bottom: 2.5rem; max-width: 480px; animation: heroFadeDown 0.9s var(--ease-smooth) 4.15s both; }
+@media(max-width:900px) { .hero-subtitle { margin: 0 auto 2.5rem; } }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: heroFadeDown 0.9s var(--ease-smooth) 4.3s both; }
+@media(max-width:900px) { .hero-btns { justify-content: center; } }
+.hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; animation: heroFadeDown 0.9s var(--ease-smooth) 4.45s both; }
+@media(max-width:900px) { .hero-stats { justify-content: center; } }
+.stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold2); line-height: 1; }
+.stat-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; }
+.hero-visual { position: relative; animation: heroFadeLeft 1.1s var(--ease-smooth) 4.1s both; }
+@keyframes heroFadeLeft  { from { transform:translateX(40px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@keyframes heroFadeDown  { from { transform:translateY(-18px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.hero-card-main { background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018)); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2rem; backdrop-filter: blur(12px); position: relative; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
+.hero-card-main::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), var(--red), var(--green), var(--teal), var(--purple)); }
+.faith-title { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 1.2rem; font-weight: 600; }
+.faith-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 0.6rem; margin-bottom: 1.5rem; }
+.faith-item {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden; text-align: center;
+  transition: all 0.35s var(--ease-spring); cursor: default;
+  display: flex; flex-direction: column;
+}
+.faith-item:hover { transform: translateY(-5px); border-color: rgba(232,160,32,0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.faith-img-wrap {
+  width: 100%; aspect-ratio: 1/1; overflow: hidden; position: relative; flex-shrink: 0;
+}
+.faith-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s var(--ease-smooth), filter 0.35s;
+  filter: brightness(0.75) saturate(1.1);
+}
+.faith-item:hover .faith-img-wrap img { transform: scale(1.1); filter: brightness(0.9) saturate(1.2); }
+.faith-img-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+}
+.fi-1 { background: linear-gradient(135deg,#7f1d1d,#b91c1c); }
+.fi-2 { background: linear-gradient(135deg,#1e3a5f,#1d4ed8); }
+.fi-3 { background: linear-gradient(135deg,#3b0764,#7c3aed); }
+.fi-4 { background: linear-gradient(135deg,#164e63,#0891b2); }
+.fi-5 { background: linear-gradient(135deg,#14532d,#16a34a); }
+.faith-name { font-size: 0.58rem; color: rgba(255,255,255,0.7); font-weight: 600; padding: 0.35rem 0.2rem; letter-spacing: 0.3px; }
+.hero-tagline { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.75; border-left: 2px solid var(--gold); padding-left: 1rem; }
+.hero-badges { display: flex; gap: 0.5rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.badge { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.68rem; font-weight: 500; }
+.badge-red  { border-color:rgba(214,52,71,0.4);  color:#f87171; }
+.badge-teal { border-color:rgba(8,145,178,0.4);  color:#67e8f9; }
+.badge-gold { border-color:rgba(232,160,32,0.4); color:var(--gold2); }
+
+/* ABOUT */
+#about { background: var(--ink2); overflow: hidden; }
+#about::before { content:''; position:absolute; inset:0; z-index:0; background: radial-gradient(ellipse 70% 60% at 85% 50%, rgba(232,160,32,0.05) 0%, transparent 55%), radial-gradient(ellipse 50% 60% at 10% 50%, rgba(29,78,216,0.05) 0%, transparent 55%); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+@media(max-width:768px) { .about-grid { grid-template-columns:1fr; } }
+.about-image-block { position: relative; padding-bottom: 1.5rem; }
+.school-photo-wrap { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 30px 70px rgba(0,0,0,0.55); }
+.school-photo-wrap::after { content:''; position:absolute; inset:0; background: linear-gradient(to bottom, transparent 45%, rgba(10,10,20,0.88) 100%); pointer-events: none; z-index: 1; }
+.school-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.7s var(--ease-smooth); }
+.school-photo-wrap:hover img { transform: scale(1.05); }
+.school-photo-fallback { width:100%; height:100%; min-height:300px; background: linear-gradient(135deg, #1a2a6c, #4a1a7c, #0a5a6c); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; }
+.school-photo-fallback .fallback-icon { font-size: 6rem; }
+.school-photo-fallback .fallback-text { font-family: var(--font-display); font-size: 1rem; color: rgba(255,255,255,0.6); text-align:center; padding:0 2rem; }
+.photo-caption { position:absolute; bottom:0; left:0; right:0; z-index:2; padding:1.2rem 1.5rem; }
+.photo-caption-name { font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.92); }
+.photo-caption-addr { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 0.15rem; }
+.float-badge { position: absolute; background: rgba(10,10,20,0.92); border: 1px solid rgba(232,160,32,0.3); border-radius: 14px; padding: 0.9rem 1.2rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 12px 40px rgba(0,0,0,0.55); backdrop-filter: blur(8px); z-index: 3; }
+.float-badge-1 { top: -1rem; right: -1.5rem; animation: floatA 4s ease-in-out infinite; }
+.float-badge-2 { bottom: 0.2rem; left: -1.5rem; animation: floatB 4.5s ease-in-out infinite; }
+@keyframes floatA { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes floatB { 0%,100%{transform:translateY(-4px)} 50%{transform:translateY(3px)} }
+@media(max-width:580px) { .float-badge-1 { top:0.5rem; right:0.5rem; } .float-badge-2 { bottom:0.5rem; left:0.5rem; } }
+.fb-icon-svg { width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(232,160,32,0.15); border-radius: 8px; }
+.fb-icon-svg svg { color: var(--gold); }
+.fb-num  { font-size: 1.2rem; font-weight: 800; color: var(--gold); line-height: 1; }
+.fb-lbl  { font-size: 0.62rem; color: rgba(255,255,255,0.5); margin-top: 0.15rem; }
+.about-image-block::before { content:''; position:absolute; left:-2rem; top:10%; bottom:10%; width:2px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); opacity: 0.35; }
+@media(max-width:768px) { .about-image-block::before { display:none; } }
+.about-content .section-sub { color: rgba(255,255,255,0.6); margin-bottom: 1.8rem; }
+.about-benefits { list-style: none; display: grid; gap: 0.8rem; }
+.about-benefits li { display: flex; align-items: flex-start; gap: 0.85rem; color: rgba(255,255,255,0.72); font-size: 0.88rem; line-height: 1.65; padding: 0.6rem 0.85rem; background: rgba(255,255,255,0.022); border-radius: 10px; border: 1px solid rgba(255,255,255,0.04); transition: background 0.3s, border-color 0.3s, transform 0.3s; }
+.about-benefits li:hover { background: rgba(232,160,32,0.05); border-color: rgba(232,160,32,0.15); transform: translateX(4px); }
+.benefit-dot {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--red));
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  position: relative;
+}
+.benefit-dot::after {
+  content: '';
+  width: 6px; height: 10px;
+  border-right: 2px solid rgba(10,10,20,0.9);
+  border-bottom: 2px solid rgba(10,10,20,0.9);
+  transform: rotate(45deg) translate(-1px, -1px);
+  display: block;
+}
+
+/* FEATURES */
+#features { background: var(--ink); }
+#features::before { content:''; position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 60% 50% at 20% 50%, rgba(124,58,237,0.05) 0%, transparent 60%); }
+.features-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:2rem; position:relative; z-index:1; }
+.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; position:relative; z-index:1; }
+@media(max-width:900px) { .features-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:580px) { .features-grid { grid-template-columns:1fr; } }
+.feature-card { background: rgba(255,255,255,0.028); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 2rem; transition: transform 0.4s var(--ease-spring), border-color 0.3s, background 0.3s, box-shadow 0.4s; position: relative; overflow: hidden; }
+.feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(232,160,32,0.5), transparent); opacity:0; transition:opacity 0.3s; }
+.feature-card:hover { border-color:rgba(232,160,32,0.28); background:rgba(232,160,32,0.035); transform:translateY(-7px); box-shadow:0 20px 50px rgba(0,0,0,0.35); }
+.feature-card:hover::before { opacity:1; }
+.feature-icon-wrap { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem; transition:transform 0.3s var(--ease-spring); }
+.feature-card:hover .feature-icon-wrap { transform:scale(1.12) rotate(-4deg); }
+.feature-icon-wrap svg { width: 24px; height: 24px; }
+.icon-red    { background:rgba(214,52,71,0.14);  border:1px solid rgba(214,52,71,0.25); }
+.icon-red svg    { color: #f87171; }
+.icon-blue   { background:rgba(29,78,216,0.14);  border:1px solid rgba(29,78,216,0.25); }
+.icon-blue svg   { color: #93c5fd; }
+.icon-gold   { background:rgba(232,160,32,0.14); border:1px solid rgba(232,160,32,0.25); }
+.icon-gold svg   { color: var(--gold2); }
+.icon-teal   { background:rgba(8,145,178,0.14);  border:1px solid rgba(8,145,178,0.25); }
+.icon-teal svg   { color: #67e8f9; }
+.icon-purple { background:rgba(124,58,237,0.14); border:1px solid rgba(124,58,237,0.25); }
+.icon-purple svg { color: #c4b5fd; }
+.icon-green  { background:rgba(22,163,74,0.14);  border:1px solid rgba(22,163,74,0.25); }
+.icon-green svg  { color: #86efac; }
+.feature-card h3 { font-size:0.97rem; font-weight:700; margin-bottom:0.6rem; }
+.feature-card p  { font-size:0.82rem; color:rgba(255,255,255,0.48); line-height:1.7; }
+
+/* ================================================================
+   FASILITAS SEKOLAH — menggantikan Kebhinnekaan Strip
+================================================================ */
+#fasilitas { padding: 0; }
+.fasilitas-section { background: var(--ink2); padding: 5rem 0; }
+
+.fasilitas-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+@media(max-width:900px) { .fasilitas-gallery { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:580px) { .fasilitas-gallery { grid-template-columns: 1fr; } }
+
+.fasilitas-card {
+  position: relative; border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  cursor: default; aspect-ratio: 4/3;
+  transition: transform 0.45s var(--ease-spring), box-shadow 0.45s, border-color 0.3s;
+}
+/* Kartu featured (besar, bentang 2 kolom) */
+.fasilitas-card.featured {
+  grid-column: span 2;
+  aspect-ratio: 16/7;
+}
+@media(max-width:900px) { .fasilitas-card.featured { grid-column: span 2; aspect-ratio: 16/9; } }
+@media(max-width:580px) { .fasilitas-card.featured { grid-column: span 1; aspect-ratio: 4/3; } }
+
+.fasilitas-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  border-color: rgba(232,160,32,0.35);
+}
+
+/* Foto */
+.fasilitas-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s var(--ease-smooth), filter 0.4s;
+  filter: brightness(0.82) saturate(1.1);
+}
+.fasilitas-card:hover .fasilitas-img { transform: scale(1.07); filter: brightness(0.95) saturate(1.2); }
+
+/* Placeholder warna per fasilitas (tampil jika foto belum ada) */
+.fasilitas-placeholder {
+  width: 100%; height: 100%; min-height: 200px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+  transition: filter 0.4s;
+}
+.fasilitas-card:hover .fasilitas-placeholder { filter: brightness(1.1); }
+.fp-icon-text { font-size: 0.85rem; color: rgba(255,255,255,0.55); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+.fp-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+.fp-gedung   { background: linear-gradient(135deg, #001a3a, #00306a, #002a5a); }
+.fp-masjid   { background: linear-gradient(135deg, #3d1a00, #7c3000, #6b2100); }
+.fp-gereja   { background: linear-gradient(135deg, #0f1f4e, #1a3070, #162666); }
+.fp-pura     { background: linear-gradient(135deg, #2a0a3a, #4a1070, #3a0a60); }
+.fp-vihara   { background: linear-gradient(135deg, #0a2a20, #103d2e, #0a3020); }
+.fp-lab      { background: linear-gradient(135deg, #0a2040, #102e5a, #0a2850); }
+.fp-studio   { background: linear-gradient(135deg, #2a1a00, #4a3000, #3a2200); }
+.fp-kelas    { background: linear-gradient(135deg, #1a1a00, #3a3a00, #2a2a00); }
+
+/* Overlay */
+.fasilitas-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, rgba(8,8,20,0.5) 65%, rgba(8,8,20,0.88) 100%);
+  z-index: 1; pointer-events: none; transition: opacity 0.4s;
+}
+.fasilitas-card:hover .fasilitas-overlay { opacity: 0.85; }
+
+/* Garis atas saat hover */
+.fasilitas-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--red));
+  z-index: 3; transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease-smooth);
+}
+.fasilitas-card:hover::before { transform: scaleX(1); }
+
+/* Info teks bawah */
+.fasilitas-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1rem 1.3rem; z-index: 2;
+}
+.fasilitas-info-title {
+  font-size: 0.92rem; font-weight: 700; color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8); margin-bottom: 0.2rem;
+}
+.fasilitas-info-sub {
+  font-size: 0.7rem; color: rgba(255,255,255,0.6);
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.fasilitas-info-sub::before { content: ''; width: 18px; height: 1.5px; background: var(--gold); border-radius: 1px; flex-shrink: 0; }
+
+/* Badge pojok kanan atas */
+.fasilitas-badge {
+  position: absolute; top: 0.9rem; right: 0.9rem; z-index: 3;
+  background: rgba(10,10,20,0.8); border: 1px solid rgba(232,160,32,0.3);
+  backdrop-filter: blur(6px); border-radius: 20px;
+  padding: 0.2rem 0.65rem; font-size: 0.64rem; font-weight: 600; color: var(--gold2);
+}
+
+/* Statistik fasilitas */
+.fasilitas-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem;
+}
+@media(max-width:768px) { .fasilitas-stats { grid-template-columns: repeat(2,1fr); } }
+.fasilitas-stat {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 1.2rem 1rem; text-align: center;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-spring);
+}
+.fasilitas-stat:hover { background: rgba(232,160,32,0.06); border-color: rgba(232,160,32,0.2); transform: translateY(-4px); }
+.fs-num  { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--gold2); line-height: 1; }
+.fs-lbl  { font-size: 0.68rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+
+/* ================================================================
+   PROGRAMS — header dengan foto
+================================================================ */
+#programs { background: var(--ink3); }
+#programs::before { content:''; position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(29,78,216,0.06) 0%, transparent 60%); }
+.programs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; position:relative; z-index:1; }
+@media(max-width:900px) { .programs-grid { grid-template-columns:1fr; } }
+
+.program-card {
+  border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,0.07);
+  transition:transform 0.45s var(--ease-spring), box-shadow 0.45s;
+  display:flex; flex-direction:column;
+}
+.program-card:hover { transform:translateY(-10px); box-shadow:0 30px 70px rgba(0,0,0,0.55); }
+
+/* Header foto */
+.program-header {
+  position: relative; overflow: hidden; flex-shrink: 0;
+  height: 210px;
+}
+.program-header-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s var(--ease-smooth), filter 0.4s;
+  filter: brightness(0.58) saturate(1.15);
+}
+.program-card:hover .program-header-img { transform: scale(1.07); filter: brightness(0.42) saturate(1.2); }
+
+/* Placeholder jika foto belum ada */
+.program-header-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.prog-red    { background: linear-gradient(135deg,#7f1d1d,#991b1b,#c2410c); }
+.prog-teal   { background: linear-gradient(135deg,#164e63,#0e7490,#155e75); }
+.prog-purple { background: linear-gradient(135deg,#4c1d95,#6d28d9,#5b21b6); }
+
+/* Overlay gradien */
+.program-header-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.78) 100%);
+  transition: background 0.4s;
+}
+.program-card:hover .program-header-overlay {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.48) 45%, rgba(0,0,0,0.88) 100%);
+}
+
+/* Dekorasi lingkaran */
+.program-header::before { content:''; position:absolute; top:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,0.06); z-index: 2; }
+.program-header::after  { content:''; position:absolute; bottom:-20px; left:-20px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.04); z-index: 2; }
+
+/* Teks overlay di atas foto */
+.program-header-text {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.2rem 1.5rem; z-index: 3;
+}
+.program-icon  { font-size: 2.4rem; display: block; margin-bottom: 0.5rem; }
+.program-title { font-family:var(--font-display); font-size:1rem; font-weight:700; color:#fff; margin-bottom:0.3rem; text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
+.program-sub   { font-size:0.72rem; color:rgba(255,255,255,0.72); text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+
+/* Label ganti foto */
+.program-photo-hint {
+  position: absolute; top: 0.8rem; left: 0.8rem; z-index: 3;
+  background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px); border-radius: 8px;
+  padding: 0.25rem 0.7rem; font-size: 0.62rem; font-weight: 600;
+  color: rgba(255,255,255,0.65); letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 0.35rem;
+}
+
+.program-body  { padding:1.8rem; background:rgba(255,255,255,0.025); flex:1; }
+.program-skills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem; }
+.skill-chip { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); padding:0.2rem 0.6rem; border-radius:20px; font-size:0.67rem; }
+.program-desc { font-size:0.81rem; color:rgba(255,255,255,0.48); line-height:1.75; }
+.prospek-chips { display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:1rem; }
+.prospek-chip  { font-size:0.64rem; color:rgba(255,255,255,0.42); padding:0.15rem 0.5rem; background:rgba(255,255,255,0.05); border-radius:10px; }
+.program-cta { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.8rem; background:rgba(0,0,0,0.22); border-top:1px solid rgba(255,255,255,0.07); }
+.program-cta-link { font-size:0.8rem; font-weight:600; color:var(--gold2); text-decoration:none; display:flex; align-items:center; gap:0.4rem; transition:gap 0.2s, color 0.2s; }
+.program-cta-link:hover { gap:0.8rem; }
+
+/* TESTIMONIALS */
+#testi { background: var(--ink); }
+#testi::before { content:''; position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 50% 60% at 50% 50%, rgba(232,160,32,0.035) 0%, transparent 60%); }
+.testi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; position:relative; z-index:1; }
+@media(max-width:768px) { .testi-grid { grid-template-columns:1fr; } }
+.testi-card { background:rgba(255,255,255,0.028); border:1px solid rgba(255,255,255,0.07); border-radius:20px; padding:2rem; transition:transform 0.35s var(--ease-spring), border-color 0.3s, box-shadow 0.35s; position:relative; }
+.testi-card:hover { border-color:rgba(232,160,32,0.22); transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+.testi-card::before { content:'"'; position:absolute; top:0.8rem; right:1.5rem; font-family:var(--font-display); font-size:5rem; color:rgba(232,160,32,0.08); line-height:1; transition:color 0.3s; }
+.testi-card:hover::before { color:rgba(232,160,32,0.14); }
+.stars { color:var(--gold); font-size:0.85rem; letter-spacing:2px; margin-bottom:1rem; }
+.testi-text { font-size:0.88rem; color:rgba(255,255,255,0.68); line-height:1.85; margin-bottom:1.5rem; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:0.8rem; }
+.testi-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:800; flex-shrink:0; letter-spacing:0.5px; }
+.av-1 { background:linear-gradient(135deg, var(--red), #f97316); }
+.av-2 { background:linear-gradient(135deg, var(--blue), var(--purple)); }
+.av-3 { background:linear-gradient(135deg, var(--teal), var(--green)); }
+.av-4 { background:linear-gradient(135deg, var(--purple), var(--blue)); }
+.testi-name { font-weight:700; font-size:0.88rem; }
+.testi-role { font-size:0.72rem; color:var(--gold); }
+.testi-highlight { background:linear-gradient(135deg, rgba(232,160,32,0.07), rgba(214,52,71,0.07)); border:1px solid rgba(232,160,32,0.18); border-radius:20px; padding:2.5rem; text-align:center; margin-top:1.5rem; position:relative; z-index:1; }
+.testi-highlight p    { font-family:var(--font-display); font-size:1.15rem; font-style:italic; color:var(--gold2); margin-bottom:0.5rem; }
+.testi-highlight span { font-size:0.78rem; color:rgba(255,255,255,0.45); }
+.unity-names { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; margin-top: 1rem; }
+
+/* CTA */
+#cta { background: var(--ink2); }
+.cta-box { position:relative; overflow:hidden; background:linear-gradient(135deg, #0d1b4b 0%, #1a0a38 45%, #0a2a20 100%); border:1px solid rgba(255,255,255,0.07); border-radius:28px; padding:5rem 3rem; text-align:center; box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); }
+.cta-box::before { content:''; position:absolute; inset:0; z-index:0; background: radial-gradient(ellipse 60% 60% at 20% 50%, rgba(29,78,216,0.2) 0%, transparent 60%), radial-gradient(ellipse 60% 60% at 80% 50%, rgba(124,58,237,0.15) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 50% 100%, rgba(232,160,32,0.1) 0%, transparent 60%); }
+.cta-box > * { position:relative; z-index:1; }
+/* CTA ornament header */
+.cta-top-ornament { display:flex; align-items:center; gap:1rem; justify-content:center; margin-bottom:1.5rem; }
+.cta-ornament-line { flex:1; max-width:80px; height:1px; background:linear-gradient(90deg, transparent, rgba(232,160,32,0.5)); }
+.cta-ornament-line:last-child { background:linear-gradient(90deg, rgba(232,160,32,0.5), transparent); }
+.cta-ornament-text { font-size:0.68rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:rgba(232,160,32,0.7); white-space:nowrap; }
+.cta-box .section-heading span { color:var(--gold); }
+.cta-box .section-sub { margin:0 auto 2.5rem; color:rgba(255,255,255,0.52); }
+.cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:2rem; }
+.btn-wa { display:inline-flex; align-items:center; gap:0.6rem; background:#25D366; color:#fff; padding:0.9rem 2rem; border-radius:50px; font-weight:700; font-size:0.88rem; text-decoration:none; transition:transform 0.3s var(--ease-spring), box-shadow 0.3s; box-shadow:0 4px 20px rgba(37,211,102,0.28); }
+.btn-wa:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(37,211,102,0.5); }
+.btn-ig { display:inline-flex; align-items:center; gap:0.6rem; background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; padding:0.9rem 2rem; border-radius:50px; font-weight:700; font-size:0.88rem; text-decoration:none; transition:transform 0.3s var(--ease-spring), box-shadow 0.3s; box-shadow:0 4px 20px rgba(220,39,67,0.28); }
+.btn-ig:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(220,39,67,0.5); }
+.cta-info { display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; }
+.cta-info-item { display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:rgba(255,255,255,0.5); }
+.cta-info-item .dot { width:7px; height:7px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+.cta-strip { display:flex; margin:3rem 0 0; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.06); }
+.cta-strip-item { flex:1; padding:1.4rem 1rem; text-align:center; border-right:1px solid rgba(255,255,255,0.06); transition:filter 0.2s; }
+.cta-strip-item:last-child { border-right:none; }
+.cta-strip-item:hover { filter:brightness(1.35); }
+.cs-red    { background:rgba(214,52,71,0.1); }
+.cs-teal   { background:rgba(8,145,178,0.1); }
+.cs-purple { background:rgba(124,58,237,0.1); }
+.cs-val  { font-weight:700; color:var(--white); font-size:1.1rem; }
+.cs-lbl  { color:rgba(255,255,255,0.38); font-size:0.7rem; margin-top:0.25rem; }
+@media(max-width:600px) { .cta-strip { flex-direction:column; } .cta-strip-item { border-right:none; border-bottom:1px solid rgba(255,255,255,0.06); } }
+
+/* FOOTER */
+footer { background: #060610; padding: 3rem 0 1.5rem; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2rem; margin-bottom:2rem; }
+@media(max-width:900px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:580px) { .footer-grid { grid-template-columns:1fr; } }
+.footer-brand h3 { font-family:var(--font-display); color:var(--gold); margin-bottom:0.8rem; font-size:0.97rem; }
+.footer-brand p  { font-size:0.78rem; color:rgba(255,255,255,0.32); line-height:1.75; }
+.footer-faiths { margin-top:0.8rem; font-size:0.7rem; color:rgba(255,255,255,0.22); letter-spacing:0.5px; }
+.footer-col h4 { color:rgba(255,255,255,0.55); font-size:0.72rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1rem; font-weight:700; }
+.footer-col ul { list-style:none; }
+.footer-col li { margin-bottom:0.5rem; }
+.footer-col a { color:rgba(255,255,255,0.32); font-size:0.78rem; text-decoration:none; transition:color 0.2s; }
+.footer-col a:hover { color:var(--gold); }
+.footer-col li:not(:has(a)) { color:rgba(255,255,255,0.32); font-size:0.78rem; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; color:rgba(255,255,255,0.18); flex-wrap:wrap; gap:1rem; }
+.footer-bottom-right { display:flex; gap:0.5rem; }
+.footer-pill { padding:0.2rem 0.7rem; border-radius:20px; background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.22); font-size:0.68rem; }
+
+</style>
+</head>
+<body>
+
+<div class="batik-bg"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <p class="loader-logo">SMK Sultan Iskandar Muda</p>
+  <div class="loader-ring-wrap">
+    <div class="loader-ring"></div>
+    <div class="loader-ring-2"></div>
+  </div>
+  <div class="loader-icons">
+    <span class="li-dot"></span><span class="li-dot"></span><span class="li-dot"></span><span class="li-dot"></span><span class="li-dot"></span>
+  </div>
+  <div class="loader-progress"><div class="loader-progress-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-circle">
+        <img src="LogoSekolahNoBG.png" alt="Logo SMK SIM"
+             onerror="this.style.display='none'">
+      </div>
+      <div>
+        <div class="nav-logo-text">SMK Sultan Iskandar Muda</div>
+        <div class="nav-logo-sub">Bersatu dalam Keberagaman</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">Tentang</a>
+      <a href="#features">Keunggulan</a>
+      <a href="#fasilitas">Fasilitas</a>
+      <a href="#programs">Jurusan</a>
+      <a href="#testi">Testimoni</a>
+      <a href="#cta" class="nav-cta">Daftar Sekarang →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">Akreditasi A &nbsp;·&nbsp; Est. 1990 &nbsp;·&nbsp; Kota Medan</div>
+      <h1 class="hero-title">
+        Raih Masa Depan<br>
+        di <span class="accent">Sekolah Terbaik</span><br>
+        Sumatera Utara
+      </h1>
+      <p class="hero-subtitle">
+        SMK Sultan Iskandar Muda mencetak generasi profesional berkarakter unggul yang
+        merayakan keberagaman Indonesia. Bergabunglah bersama 500+ siswa dari seluruh
+        latar belakang suku dan agama.
+      </p>
+      <div class="hero-btns">
+        <a href="#cta"      class="btn-gold">Daftar Sekarang</a>
+        <a href="#programs" class="btn-outline">Lihat Jurusan &rarr;</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-lbl">Siswa Aktif</div></div>
+        <div class="stat"><div class="stat-num">35+</div><div class="stat-lbl">Tahun Berdiri</div></div>
+        <div class="stat"><div class="stat-num">95%</div><div class="stat-lbl">Terserap Kerja</div></div>
+        <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Rumah Ibadah</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <p class="faith-title">Bhinneka Tunggal Ika &mdash; 4 Rumah Ibadah</p>
+        <div class="faith-grid">
+          <div class="faith-item">
+            <div class="faith-img-wrap">
+              <img src="masjid.webp" alt="Masjid"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="faith-img-placeholder fi-1" style="display:none;">Masjid</div>
+            </div>
+            <span class="faith-name">Masjid</span>
+          </div>
+          <div class="faith-item">
+            <div class="faith-img-wrap">
+              <img src="gereja.webp" alt="Gereja"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="faith-img-placeholder fi-2" style="display:none;">Gereja</div>
+            </div>
+            <span class="faith-name">Gereja</span>
+          </div>
+          <div class="faith-item">
+            <div class="faith-img-wrap">
+              <img src="pura.webp" alt="Pura"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="faith-img-placeholder fi-3" style="display:none;">Pura</div>
+            </div>
+            <span class="faith-name">Pura</span>
+          </div>
+          <div class="faith-item">
+            <div class="faith-img-wrap">
+              <img src="vihara.webp" alt="Vihara"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="faith-img-placeholder fi-4" style="display:none;">Vihara</div>
+            </div>
+            <span class="faith-name">Vihara</span>
+          </div>
+        </div>
+        <p class="hero-tagline">"Kami menghormati setiap keyakinan dan merayakan setiap perbedaan — bersatu demi mencerdaskan anak bangsa."</p>
+        <div class="hero-badges">
+          <span class="badge badge-red">DKV</span>
+          <span class="badge badge-teal">AKL</span>
+          <span class="badge badge-gold">RPL</span>
+          <span class="badge">Medan Sunggal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-block reveal-left">
+        <div class="school-photo-wrap">
+          <img src="Sekolah YPSIM.jpeg" alt="Gedung SMK Sultan Iskandar Muda"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="school-photo-fallback" style="display:none;">
+            <span class="fallback-text">SMK Sultan Iskandar Muda<br>Medan Sunggal</span>
+          </div>
+          <div class="photo-caption">
+            <div>
+              <div class="photo-caption-name">Kampus SMK Sultan Iskandar Muda</div>
+              <div class="photo-caption-addr">Jl. Sunggal Gg. Bakul Pekan I, Kec. Medan Sunggal</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge float-badge-1">
+          <div class="fb-icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <div><div class="fb-num">Akreditasi A</div><div class="fb-lbl">Terakreditasi Nasional</div></div>
+        </div>
+        <div class="float-badge float-badge-2">
+          <div class="fb-icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div><div class="fb-num">Est. 1990</div><div class="fb-lbl">35+ Tahun Berdiri</div></div>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <span class="section-tag">Tentang Kami</span>
+        <h2 class="section-heading">Sekolah Unggulan dengan Semangat<span style="color:var(--gold)"> Kebhinnekaan</span></h2>
+        <div class="divider-line"></div>
+        <p class="section-sub">SMK Sultan Iskandar Muda berfokus pada pengembangan teknologi informasi, desain kreatif, dan keterampilan keuangan. Berdiri sejak 1990 dan terakreditasi A, kami menghasilkan lulusan kompeten yang siap menghadapi dunia kerja dan pendidikan lanjutan.</p>
+        <ul class="about-benefits">
+          <li><span class="benefit-dot"></span>Lingkungan belajar inklusif yang merayakan keberagaman Indonesia</li>
+          <li><span class="benefit-dot"></span>Kurikulum berbasis industri dengan praktik kerja nyata (PKL)</li>
+          <li><span class="benefit-dot"></span>5 fasilitas ibadah untuk 5 agama resmi Indonesia</li>
+          <li><span class="benefit-dot"></span>Tenaga pengajar berpengalaman &amp; bersertifikat industri</li>
+          <li><span class="benefit-dot"></span>Jaringan alumni &amp; kemitraan industri kuat di Sumatera Utara</li>
+          <li><span class="benefit-dot"></span>Program beasiswa bagi siswa berprestasi &amp; kurang mampu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <div>
+        <span class="section-tag">Keunggulan Kami</span>
+        <h2 class="section-heading">Mengapa Memilih<br>SMK Sultan Iskandar Muda?</h2>
+        <div class="divider-line"></div>
+      </div>
+      <p class="section-sub">Kami memadukan pendidikan kejuruan modern dengan nilai-nilai luhur Bhinneka Tunggal Ika demi masa depan generasi Indonesia.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </div>
+        <h3>Akreditasi A Nasional</h3>
+        <p>Diakui oleh BAN-SM sebagai sekolah berkualitas tinggi. Standar pendidikan kami melampaui standar nasional.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Lab &amp; Studio Profesional</h3>
+        <p>3 lab komputer, studio DKV dengan Wacom &amp; DSLR, WiFi 1 Gbps di seluruh area kampus.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>5 Rumah Ibadah</h3>
+        <p>Satu-satunya sekolah di Kota Medan dengan Masjid, Gereja, Pura, Vihara, dan Klenteng dalam satu kompleks.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3>95% Terserap Industri</h3>
+        <p>Lulusan kami diterima di perusahaan nasional &amp; multinasional. PKL menjamin kesiapan kerja nyata.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Guru Bersertifikat</h3>
+        <p>Pengajar bersertifikat industri &amp; kompetensi nasional. Pembelajaran berbasis project dan problem-solving.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon-wrap icon-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Jaringan Alumni Kuat</h3>
+        <p>Ribuan alumni sukses di bidang IT, desain, dan keuangan siap membuka peluang karir bagi adik kelasnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FASILITAS SEKOLAH  (menggantikan Kebhinnekaan Strip)
+     ============================================================ -->
+<section id="fasilitas" style="padding:0;">
+  <div class="strip"></div>
+  <div class="fasilitas-section">
+    <div class="container">
+
+      <div class="text-center reveal" style="margin-bottom:0.5rem;">
+        <span class="section-tag">Fasilitas Sekolah</span>
+        <h2 class="section-heading" style="font-size:clamp(1.5rem,3vw,2.2rem);">
+          Fasilitas <span style="color:var(--gold)">Lengkap &amp; Modern</span><br>untuk Belajar Optimal
+        </h2>
+        <div class="divider-line center"></div>
+        <p class="section-sub">Kami menyediakan ruang belajar, laboratorium, dan fasilitas ibadah terlengkap agar setiap siswa dapat berkembang secara akademis dan spiritual.</p>
+      </div>
+      <div class="fasilitas-gallery reveal-scale">
+        <div class="fasilitas-card featured">
+          <img class="fasilitas-img"
+               src="Sekolah YPSIM.jpeg"
+               alt="Gedung Utama SMK Sultan Iskandar Muda"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-gedung" style="display:none;">
+            <span class="fp-icon-text">Gedung Utama</span>
+            <span class="fp-label">SMK Sultan Iskandar Muda</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Gedung Utama</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Kampus SMK Sultan Iskandar Muda</div>
+            <div class="fasilitas-info-sub">Jl. Sunggal Gg. Bakul Pekan I, Kec. Medan Sunggal</div>
+          </div>
+        </div>
+
+        <!-- FOTO 2: Masjid -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="masjid.webp"
+               alt="Masjid Sekolah"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-masjid" style="display:none;">
+            <span class="fp-icon-text">Masjid</span>
+            <span class="fp-label">Rumah Ibadah Islam</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Ibadah Islam</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Masjid At-Taqwa</div>
+            <div class="fasilitas-info-sub">Fasilitas ibadah umat Islam</div>
+          </div>
+        </div>
+
+        <!-- FOTO 3: Gereja / Kapel -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="gereja.webp"
+               alt="Gereja / Kapel Sekolah"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-gereja" style="display:none;">
+            <span class="fp-icon-text">Gereja</span>
+            <span class="fp-label">Rumah Ibadah Kristen</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Ibadah Kristen</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Gereja &amp; Kapel</div>
+            <div class="fasilitas-info-sub">Fasilitas ibadah umat Kristen</div>
+          </div>
+        </div>
+
+        <!-- FOTO 4: Pura (Hindu) -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="pura.webp"
+               alt="Pura Sekolah"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-pura" style="display:none;">
+            <span class="fp-icon-text">Pura</span>
+            <span class="fp-label">Rumah Ibadah Hindu</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Ibadah Hindu</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Pura</div>
+            <div class="fasilitas-info-sub">Fasilitas ibadah umat Hindu</div>
+          </div>
+        </div>
+
+        <!-- FOTO 5: Vihara (Buddha) -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="vihara.webp"
+               alt="Vihara Sekolah"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-vihara" style="display:none;">
+            <span class="fp-icon-text">Vihara</span>
+            <span class="fp-label">Rumah Ibadah Buddha</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Ibadah Buddha</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Vihara</div>
+            <div class="fasilitas-info-sub">Fasilitas ibadah umat Buddha</div>
+          </div>
+        </div>
+
+        <!-- FOTO 6: Lab Komputer -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="lab-komputer.webp"
+               alt="Laboratorium Komputer"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-lab" style="display:none;">
+            <span class="fp-icon-text">Lab</span>
+            <span class="fp-label">Laboratorium Komputer</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Laboratorium</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Laboratorium Komputer</div>
+            <div class="fasilitas-info-sub">3 Lab · 90+ Unit · WiFi 1 Gbps</div>
+          </div>
+        </div>
+
+        <!-- FOTO 7: Studio DKV -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="studio.webp"
+               alt="Studio DKV"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-studio" style="display:none;">
+            <span class="fp-icon-text">Studio</span>
+            <span class="fp-label">Studio DKV</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Studio Kreatif</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Studio Desain Komunikasi Visual</div>
+            <div class="fasilitas-info-sub">Wacom · DSLR · Adobe Suite</div>
+          </div>
+        </div>
+
+        <!-- FOTO 8: Ruang Kelas -->
+        <div class="fasilitas-card">
+          <img class="fasilitas-img"
+               src="kelas.jpeg"
+               alt="Ruang Kelas"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fasilitas-placeholder fp-kelas" style="display:none;">
+            <span class="fp-icon-text">Kelas</span>
+            <span class="fp-label">Ruang Kelas</span>
+          </div>
+          <div class="fasilitas-overlay"></div>
+          <div class="fasilitas-badge">Ruang Belajar</div>
+          <div class="fasilitas-info">
+            <div class="fasilitas-info-title">Ruang Kelas Modern</div>
+            <div class="fasilitas-info-sub">AC · Proyektor · Papan Interaktif</div>
+          </div>
+        </div>
+
+      </div><!-- /fasilitas-gallery -->
+
+      <!-- Statistik fasilitas -->
+      <div class="fasilitas-stats reveal">
+        <div class="fasilitas-stat">
+          <div class="fs-num">3</div>
+          <div class="fs-lbl">Gedung Belajar</div>
+        </div>
+        <div class="fasilitas-stat">
+          <div class="fs-num">90+</div>
+          <div class="fs-lbl">Unit Komputer</div>
+        </div>
+        <div class="fasilitas-stat">
+          <div class="fs-num">5</div>
+          <div class="fs-lbl">Rumah Ibadah</div>
+        </div>
+        <div class="fasilitas-stat">
+          <div class="fs-num">1 Gbps</div>
+          <div class="fs-lbl">Kecepatan WiFi</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="strip"></div>
+</section>
+<section id="programs">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">Program Keahlian</span>
+      <h2 class="section-heading">3 Jurusan untuk<br><span style="color:var(--gold)">Masa Depan Gemilang</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-sub">Pilih jurusan sesuai passion-mu dan mulai perjalanan menuju karir impian bersama kami.</p>
+    </div>
+      <!-- DKV -->
+      <div class="program-card reveal">
+        <div class="program-header">
+          <img class="program-header-img"
+               src="dkv.jpeg"
+               alt="Suasana Jurusan DKV"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="program-header-placeholder prog-red" style="display:none;"></div>
+          <div class="program-header-overlay"></div>
+          <div class="program-photo-hint">Ganti dengan foto DKV</div>
+          <div class="program-header-text">
+            <div class="program-title">Desain Komunikasi Visual</div>
+            <div class="program-sub">DKV &nbsp;·&nbsp; Kreativitas tanpa batas</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <div class="program-skills">
+            <span class="skill-chip">Adobe PS</span><span class="skill-chip">Illustrator</span>
+            <span class="skill-chip">Animasi 2D/3D</span><span class="skill-chip">Fotografi</span>
+            <span class="skill-chip">UI Design</span>
+          </div>
+          <p class="program-desc">Mengolah kreativitas menjadi karya visual bermakna. Kuasai desain grafis, animasi, fotografi &amp; videografi, hingga multimedia interaktif.</p>
+          <div class="prospek-chips">
+            <span class="prospek-chip">Graphic Designer</span><span class="prospek-chip">Animator</span>
+            <span class="prospek-chip">UI/UX Designer</span><span class="prospek-chip">Videografer</span>
+          </div>
+        </div>
+        <div class="program-cta">
+          <a href="#cta" class="program-cta-link">Daftar DKV →</a>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.28);">Tersedia</span>
+        </div>
+      </div>
+
+      <!-- AKL -->
+      <div class="program-card reveal">
+        <div class="program-header">
+          <img class="program-header-img"
+               src="akl.jpeg"
+               alt="Suasana Jurusan AKL"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="program-header-placeholder prog-teal" style="display:none;"></div>
+          <div class="program-header-overlay"></div>
+          <div class="program-photo-hint">Ganti dengan foto AKL</div>
+          <div class="program-header-text">
+            <div class="program-title">Akuntansi &amp; Keuangan Lembaga</div>
+            <div class="program-sub">AKL &nbsp;·&nbsp; Ahli keuangan handal</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <div class="program-skills">
+            <span class="skill-chip">MYOB</span><span class="skill-chip">Perpajakan</span>
+            <span class="skill-chip">Excel Lanjut</span><span class="skill-chip">Perbankan</span>
+            <span class="skill-chip">Accurate</span>
+          </div>
+          <p class="program-desc">Mencetak tenaga ahli keuangan profesional. Pelajari akuntansi, perpajakan, perbankan, dan manajemen keuangan untuk lembaga swasta &amp; pemerintah.</p>
+          <div class="prospek-chips">
+            <span class="prospek-chip">Akuntan Publik</span><span class="prospek-chip">Tax Consultant</span>
+            <span class="prospek-chip">Finance Officer</span><span class="prospek-chip">Auditor</span>
+          </div>
+        </div>
+        <div class="program-cta">
+          <a href="#cta" class="program-cta-link">Daftar AKL →</a>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.28);">Tersedia</span>
+        </div>
+      </div>
+
+      <!-- RPL -->
+      <div class="program-card reveal">
+        <div class="program-header">
+          <img class="program-header-img"
+               src="rpl.jpeg"
+               alt="Suasana Jurusan RPL"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="program-header-placeholder prog-purple" style="display:none;"></div>
+          <div class="program-header-overlay"></div>
+          <div class="program-photo-hint">Ganti dengan foto RPL</div>
+          <div class="program-header-text">
+            <div class="program-title">Rekayasa Perangkat Lunak</div>
+            <div class="program-sub">RPL &nbsp;·&nbsp; Teknologi masa depan</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <div class="program-skills">
+            <span class="skill-chip">Python</span><span class="skill-chip">React</span>
+            <span class="skill-chip">Flutter</span><span class="skill-chip">Laravel</span>
+            <span class="skill-chip">MySQL</span>
+          </div>
+          <p class="program-desc">Kuasai dunia digital dari hulu ke hilir. Pengembangan web &amp; mobile, basis data, keamanan siber, hingga kecerdasan buatan (AI).</p>
+          <div class="prospek-chips">
+            <span class="prospek-chip">Web Developer</span><span class="prospek-chip">Mobile Dev</span>
+            <span class="prospek-chip">AI Developer</span><span class="prospek-chip">Cyber Security</span>
+          </div>
+        </div>
+        <div class="program-cta">
+          <a href="#cta" class="program-cta-link">Daftar RPL →</a>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.28);">Tersedia</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">Testimoni</span>
+      <h2 class="section-heading">Kata Mereka yang<br><span style="color:var(--gold)">Telah Merasakan</span></h2>
+      <div class="divider-line center"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Sejak masuk SMK SIM, saya merasakan betapa indahnya perbedaan. Teman-teman dari berbagai agama dan suku, tapi kami belajar dan tertawa bersama. Sekolah ini benar-benar rumah kedua yang penuh toleransi.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-1">AK</div>
+          <div><div class="testi-name">Ayu Kartika Dewi</div><div class="testi-role">Alumni DKV 2023 &nbsp;&middot;&nbsp; Graphic Designer di Jakarta</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Lab komputer dan studio DKV-nya sangat lengkap. Saya langsung praktik software profesional sejak kelas X. Gurunya berpengalaman dan sabar. Sekarang saya sudah bekerja sebagai web developer.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-2">BS</div>
+          <div><div class="testi-name">Benny Situmorang</div><div class="testi-role">Alumni RPL 2022 &nbsp;&middot;&nbsp; Web Developer di Medan</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Sebagai orang tua, saya sangat bangga. Nilai toleransi yang diajarkan luar biasa. Ada masjid, gereja, pura, vihara, dan klenteng dalam satu sekolah. Anak saya tumbuh menjadi pribadi yang open-minded.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-3">SG</div>
+          <div><div class="testi-name">Ibu Sinta Sari Ginting</div><div class="testi-role">Orang Tua Siswa AKL Kelas XII</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Jurusan AKL di SMK SIM sangat komprehensif. Belajar MYOB, Accurate, perpajakan, sampai analisis laporan keuangan — langsung applicable di dunia kerja. Lulus langsung diterima magang di bank nasional.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-4">DS</div>
+          <div><div class="testi-name">David Santoso</div><div class="testi-role">Alumni AKL 2023 &nbsp;&middot;&nbsp; Staff Keuangan PT Indofood</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-highlight reveal">
+      <p>"Berbeda Suku, Berbeda Agama — Satu SMK Sultan Iskandar Muda"</p>
+      <span>Lebih dari 35 tahun mencetak generasi bangsa yang berkarakter, toleran, dan berprestasi di Sumatera Utara</span>
+      <div class="unity-names">Masjid &nbsp;&bull;&nbsp; Gereja &nbsp;&bull;&nbsp; Pura &nbsp;&bull;&nbsp; Vihara</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box reveal-scale">
+      <div class="cta-top-ornament">
+        <span class="cta-ornament-line"></span>
+        <span class="cta-ornament-text">SMK Sultan Iskandar Muda</span>
+        <span class="cta-ornament-line"></span>
+      </div>
+      <h2 class="section-heading" style="font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem;">
+        Siap Bergabung Bersama<br><span>Keluarga SMK SIM?</span>
+      </h2>
+      <div class="divider-line center"></div>
+      <p class="section-sub">Daftarkan dirimu sekarang dan jadilah bagian dari sekolah yang merayakan keberagaman Indonesia. Pendaftaran Tahun Ajaran 2025/2026 sudah dibuka!</p>
+      <div class="cta-btns">
+        <a href="https://api.whatsapp.com/send/?phone=6281262857409&text&type=phone_number&app_absent=0"
+           class="btn-wa" target="_blank" rel="noopener">Daftar via WhatsApp</a>
+        <a href="https://www.instagram.com/smksultaniskandarmuda?igsh=N2V3ajQzdmJ3dzRo" class="btn-ig">Ikuti Instagram Kami</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqvAN4J9k-veHiXFvsi-ie6otpGNelp9NknDGeiAPIBJFHMA/closedform" class="btn-gold">Isi Formulir Pendaftaran</a>
+      </div>
+      <div class="cta-info">
+        <div class="cta-info-item"><span class="dot"></span>Pendaftaran Gratis</div>
+        <div class="cta-info-item"><span class="dot"></span>Beasiswa Tersedia</div>
+        <div class="cta-info-item"><span class="dot"></span>Konsultasi Gratis</div>
+        <div class="cta-info-item"><span class="dot"></span>Semua Agama Diterima</div>
+      </div>
+      <div class="cta-strip">
+        <div class="cta-strip-item cs-red">
+          <div class="cs-val">DKV</div><div class="cs-lbl">Desain Komunikasi Visual</div>
+        </div>
+        <div class="cta-strip-item cs-teal">
+          <div class="cs-val">AKL</div><div class="cs-lbl">Akuntansi &amp; Keuangan</div>
+        </div>
+        <div class="cta-strip-item cs-purple">
+          <div class="cs-val">RPL</div><div class="cs-lbl">Rekayasa Perangkat Lunak</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>SMK Sultan Iskandar Muda</h3>
+        <p>Mencetak generasi unggul yang berkarakter, berprestasi, dan bangga dengan keberagaman Indonesia sejak 1990.</p>
+        <div class="footer-faiths">Masjid &nbsp;&bull;&nbsp; Gereja &nbsp;&bull;&nbsp; Pura &nbsp;&bull;&nbsp; Vihara </div>
+      </div>
+      <div class="footer-col">
+        <h4>Jurusan</h4>
+        <ul>
+          <li>DKV &mdash; Desain Komunikasi Visual</li>
+          <li>AKL &mdash; Akuntansi &amp; Keuangan</li>
+          <li>RPL &mdash; Rekayasa Perangkat Lunak</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#features">Keunggulan</a></li>
+          <li><a href="#fasilitas">Fasilitas</a></li>
+          <li><a href="#programs">Jurusan</a></li>
+          <li><a href="#testi">Testimoni</a></li>
+          <li><a href="#cta">Pendaftaran</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li>Jl. Sunggal Gg. Bakul Pekan I Sunggal</li>
+          <li>081262857409</li>
+          <li><a href="mailto:smk@ypsim.com">smk@ypsim.com</a></li>
+          <li><a href="https://ypsim.com" target="_blank" rel="noopener">ypsim.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SMK Sultan Iskandar Muda. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <span class="footer-pill">Bhinneka Tunggal Ika</span>
+        <span class="footer-pill">Indonesia</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale')
+        .forEach(el => io.observe(el));
+
+['.features-grid .feature-card', '.testi-grid .testi-card', '.programs-grid .program-card', '.fasilitas-gallery .fasilitas-card']
+  .forEach(sel => document.querySelectorAll(sel)
+    .forEach((el, i) => { el.style.transitionDelay}))
+</script>
+</html>
